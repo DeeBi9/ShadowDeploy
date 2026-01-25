@@ -1,0 +1,14 @@
+prometheus:
+  url: "http://prometheus-service.shadowdeploy.svc.cluster.local:9090"
+  poll_interval_seconds: 10
+
+thresholds:
+  max_latency_ms: 500
+  max_error_rate_percent: 5
+  evaluation_window_seconds: 30
+
+namespace: "shadowdeploy"
+
+rollback:
+  target_deployment: "app-candidate"
+  target_replicas: 0

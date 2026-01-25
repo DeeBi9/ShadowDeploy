@@ -1,0 +1,17 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata:
+  name: candidate-latency
+  namespace: shadowdeploy
+spec:
+  action: delay
+  mode: all
+  duration: "60s"
+  delay:
+    latency: "100ms"
+    jitter: "50ms"
+  selector:
+    namespaces:
+    - shadowdeploy
+    labelSelectors:
+      role: candidate
